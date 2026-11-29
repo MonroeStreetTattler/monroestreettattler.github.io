@@ -25,17 +25,12 @@
     address: $('address'), find: $('find-address'),
     choices: $('choices'), preview: $('preview'), previewAddress: $('preview-address'), save: $('save'),
     status: $('form-status'), cancel: $('cancel'), done: $('done'), doneMessage: $('done-message'),
-    doneAddress: $('done-address'), addAnother: $('add-another'),
-    correction: $('correction'), correctionHeading: $('correction-heading'), correctionAddress: $('correction-address'),
-    correctionForm: $('correction-form'), correctionKind: $('correction-kind'),
-    correctionQuantityWrap: $('correction-quantity-wrap'), correctionQuantity: $('correction-quantity'),
-    correctionMessage: $('correction-message'), correctionSend: $('correction-send'),
-    correctionCancel: $('correction-cancel'), correctionStatus: $('correction-status')
+    doneAddress: $('done-address'), addAnother: $('add-another'), addresses: $('santa-addresses')
   };
 
   // lookup counts address lookups and session counts form openings: an answer is used only while both still match.
   // New reports are sent as the API's 'matching' category (one Santa, confirm_match) for compatibility.
-  var state = { kind: 'matching', key: null, place: null, saving: false, loadedAt: null, displays: {}, correctionFor: null,
+  var state = { kind: 'matching', key: null, place: null, saving: false, loadedAt: null, displays: {},
     lookup: 0, session: 0 };
   var map = null, layer = null, markers = {}, previewMarker = null;
 
@@ -96,6 +91,7 @@
     if (!window.L) {
       els.mapStatus.textContent = 'The map couldn’t load. The list of Santas below still works.';
       els.mapStatus.classList.add('warn');
+      els.addresses.open = true;      // the address list is the fallback, so show it
       return;
     }
     map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25 });
@@ -128,10 +124,6 @@
     box.appendChild(el('p', null, quantity(d)));
     box.appendChild(el('p', null, 'Reported ' + niceDate(d.first_reported_on) +
       (d.last_reported_on && d.last_reported_on !== d.first_reported_on ? ' · last reported ' + niceDate(d.last_reported_on) : '')));
-    var fix = el('button', 'popup-fix', 'Report a correction or removal');
-    fix.type = 'button';
-    fix.addEventListener('click', function () { openCorrection(d.id); });
-    box.appendChild(fix);
     return box;
   }
 
@@ -188,8 +180,8 @@
       var line = quantity(d) + (d.description ? ': ' + d.description : '') +
         ' · Reported ' + niceDate(d.first_reported_on);
       li.appendChild(document.createTextNode(line));
-      var actions = el('span', 'item-actions');
       if (map) {
+        var actions = el('span', 'item-actions');
         var show = el('button', null, 'Show on map');
         show.type = 'button';
         show.addEventListener('click', function () {
@@ -200,12 +192,8 @@
           document.getElementById('map').scrollIntoView({ block: 'center' });
         });
         actions.appendChild(show);
+        li.appendChild(actions);
       }
-      var fix = el('button', null, 'Report a correction');
-      fix.type = 'button';
-      fix.addEventListener('click', function () { openCorrection(d.id); });
-      actions.appendChild(fix);
-      li.appendChild(actions);
       els.list.appendChild(li);
     });
     if (!state.loadedAt) return;
@@ -382,40 +370,6 @@
     if (d && map && markers[d.id]) { map.setView(markers[d.id].getLatLng(), Math.max(map.getZoom(), 16)); }
   }
 
-  // ------------------------------------------------------------- corrections
-  function openCorrection(id) {
-    var d = state.displays[id];
-    if (!d) return;
-    state.correctionFor = id;
-    els.correctionAddress.textContent = d.address;
-    els.correctionForm.reset();
-    els.correctionQuantityWrap.hidden = true;
-    say(els.correctionStatus, '');
-    els.correction.hidden = false;
-    if (map) map.closePopup();
-    els.correctionHeading.focus();
-  }
-
-  function sendCorrection(e) {
-    e.preventDefault();
-    var kind = els.correctionKind.value;
-    var body = { display_id: state.correctionFor, kind: kind, message: els.correctionMessage.value };
-    if (kind === 'quantity') body.proposed_quantity = parseInt(els.correctionQuantity.value, 10);
-    if (['location', 'other'].indexOf(kind) >= 0 && !els.correctionMessage.value.trim()) {
-      els.correctionMessage.setAttribute('aria-invalid', 'true');
-      els.correctionMessage.focus();
-      return say(els.correctionStatus, 'Please say briefly what should change.', true);
-    }
-    els.correctionMessage.removeAttribute('aria-invalid');
-    els.correctionSend.disabled = true;
-    api('POST', '/corrections', body).then(function (res) {
-      say(els.correctionStatus, res.message);
-      els.correctionForm.reset();
-    }, function (err) {
-      say(els.correctionStatus, errorText(err, 'find'), true);
-    }).finally(function () { els.correctionSend.disabled = false; });
-  }
-
   // ------------------------------------------------------------------ wiring
   els.start.addEventListener('click', function () { openForm(); });
   els.find.addEventListener('click', function () { findAddress(); });
@@ -430,11 +384,6 @@
     els.form.reset(); resetPreview(); say(els.status, ''); els.start.focus();
   });
   els.addAnother.addEventListener('click', function () { openForm(); });
-  els.correctionKind.addEventListener('change', function () {
-    els.correctionQuantityWrap.hidden = els.correctionKind.value !== 'quantity';
-  });
-  els.correctionForm.addEventListener('submit', sendCorrection);
-  els.correctionCancel.addEventListener('click', function () { els.correction.hidden = true; });
 
   // The pre-season note is future tense, so it shows only through November 26, 2026,
   // Madison time. Without time-zone support it stays hidden rather than risk being stale.
