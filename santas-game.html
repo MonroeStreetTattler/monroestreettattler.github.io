@@ -23,7 +23,7 @@
 <meta name="twitter:image:alt" content="Santas on Monroe Street - The Game! The game’s pixel-art title screen shows inflatable Santas on snowy lawns and Santa’s sleigh against a full moon.">
 <meta name="theme-color" content="#0f1733">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="stylesheet" href="santas-game.css?v=quick-block-intros">
+<link rel="stylesheet" href="santas-game.css?v=tattler-home-nav">
 <!-- Cloudflare Web Analytics -->
 <script
   type="module"
@@ -35,7 +35,10 @@
 <body class="sg-page">
 <div class="sg-shell">
   <header class="sg-bar">
-    <a class="sg-home" href="/">The Monroe Street Tattler</a>
+    <div class="sg-brand">
+      <p class="sg-masthead">The Monroe Street Tattler</p>
+      <a class="sg-home" href="/"><span aria-hidden="true">← </span>Tattler Home</a>
+    </div>
     <nav class="sg-nav" aria-label="Tattler">
       <a href="december-2026.html">Latest Issue</a>
       <a href="issues.html">Past Issues</a>
@@ -170,6 +173,7 @@
         </div>
       </details>
       <div class="sg-finale-support" id="sg-finale-support" hidden>
+        <a class="sg-story-link" href="december-2026.html#christmas">Read the Santa story<span aria-hidden="true"> →</span></a>
         <button class="sg-btn sg-btn-small sg-share-button" type="button" data-share-game><span class="sg-share-icon" aria-hidden="true"></span>Share This Game</button>
         <p class="sg-score-feedback" role="status" id="sg-finale-share-status"></p>
         <input class="sg-share-url" aria-label="Game link" readonly hidden>
