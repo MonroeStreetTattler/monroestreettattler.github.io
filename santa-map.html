@@ -27,17 +27,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="santa-map.css?v=quiet-010">
+<link rel="stylesheet" href="santa-map.css?v=reader-013">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4b7990d0c27478ea9b605f098b4ad3c"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="utility-share.css">
 </head>
 <body>
 <div class="wrap">
 
-<div class="tt-folio pad">
-  <span>Neighborhood Utility</span>
-  <span class="fr">Season 2026</span>
-  <span>Madison, Wisconsin</span>
+<div class="reader-strip pad">
+  <span>The Santa tracker is just the beginning.</span>
+  <a href="december-2026.html">Read our current issue →</a>
 </div>
 
 <header class="tt-head pad">
@@ -45,9 +44,9 @@
     <div class="wordmark"><a href="/" style="color:inherit;text-decoration:none;">The Monroe Street Tattler</a></div>
     <p class="tag">Urgent Reports on Matters of Limited Public Importance</p>
   </div>
-  <nav class="tt-nav">
-    <a href="december-2026.html">Latest Issue</a>
-    <a href="issues.html">Past Issues</a>
+  <nav class="tt-nav" aria-label="The Tattler">
+    <a class="tt-issue" href="december-2026.html">Read the Current Issue →</a>
+    <a href="/">Main Website</a>
     <a class="tt-sub" href="index.html#delivery">Subscribe</a>
     <a class="tt-coffee" href="https://ko-fi.com/monroestreettattler#checkoutModal" target="_blank" rel="noopener">&#9749; Buy Us a Coffee</a>
   </nav>
@@ -96,6 +95,11 @@
     <p id="done-address" class="hint"></p>
     <button type="button" id="add-another">Add another Santa</button>
   </section>
+
+  <a class="game-link" href="santas-game.html" aria-label="Play Santas on Monroe Street: The Game">
+    <img src="assets/santas-game/santas-game-share.png?v=monroe-title" width="1200" height="630" alt="Santas on Monroe Street: The Game. Snowy pixel-art houses with inflatable Santas on their lawns">
+    <span class="game-label">Click Here to Play <span aria-hidden="true">→</span></span>
+  </a>
 
   <section class="reference" aria-labelledby="reference-heading">
     <img src="assets/santa-map/santa-reference.png" width="300" height="450" alt="Reference Santa: red suit, raised candy cane, green present with red ribbon, black boots">
